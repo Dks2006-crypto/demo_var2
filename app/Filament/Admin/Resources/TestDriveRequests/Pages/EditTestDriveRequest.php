@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Filament\App\Resources\TestDriveRequests\Pages;
+namespace App\Filament\Admin\Resources\TestDriveRequests\Pages;
 
-use App\Filament\App\Resources\TestDriveRequests\TestDriveRequestResource;
+use App\Filament\Admin\Resources\TestDriveRequests\TestDriveRequestResource;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 

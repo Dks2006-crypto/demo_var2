@@ -14,15 +14,22 @@ class Register extends BaseRegister
             TextInput::make('login')
                 ->label('Логин')
                 ->required()
-                ->unique(),
-            TextInput::make('password')
-                ->password()
                 ->minLength(6)
-                ->required(),
+                ->rules(['regex:/^[а-яёА-ЯЁ]+$/u'])
+                ->validationMessages([
+                    'regex' => 'Логин должен содержать только символы кириллицы.',
+                    'min' => 'Логин должен содержать минимум 6 символов.',
+                ])
+                ->unique('users', 'login'),
+
             TextInput::make('name')
                 ->label('ФИО')
                 ->required()
-                ->rules(['regex:/^[а-яёА-ЯЁ\s]+$/u']),
+                ->rules(['regex:/^[а-яёА-ЯЁ\s]+$/u'])
+                ->validationMessages([
+                    'regex' => 'ФИО может содержать только символы кириллицы и пробелы.',
+                ]),
+
             TextInput::make('phone')
                 ->label('Телефон')
                 ->required()
@@ -36,7 +43,11 @@ class Register extends BaseRegister
                 ->unique('users', 'email'),
 
             $this->getPasswordFormComponent()
-                ->label('Пароль'),
+                ->label('Пароль')
+                ->minLength(6)
+                ->validationMessages([
+                    'min' => 'Пароль должен содержать минимум 6 символов.',
+                ]),
             $this->getPasswordConfirmationFormComponent()
                 ->label('Подтверждение пароля'),
         ]);

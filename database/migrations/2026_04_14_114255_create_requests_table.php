@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('address');
             $table->string('phone');
             $table->date('desired_date');
-            $table->time('decired_time');
+            $table->time('desired_time');
 
             $table->string('license_series');
             $table->string('license_number');

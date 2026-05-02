@@ -2,7 +2,6 @@
 
 namespace App\Filament\App\Resources\TestDriveRequests\Schemas;
 
-use App\Models\CarBrand;
 use App\Models\CarModel;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\DatePicker;
@@ -32,7 +31,7 @@ class TestDriveRequestForm
                 DatePicker::make('desired_date')
                     ->label('Дата')
                     ->required(),
-                TimePicker::make('decired_time')
+                TimePicker::make('desired_time')
                     ->label('Время')
                     ->required(),
                 Section::make('Водительское удостоверение')->schema([
@@ -67,9 +66,10 @@ class TestDriveRequestForm
                     ])
                     ->required(),
                 Checkbox::make('agreement')
-                    ->label('Ознакомлен с правилами')
+                    ->label('Я ознакомлен с правилами предоставления услуги тест-драйва и подтверждаю, что все указанные данные верны')
                     ->required()
-                    ->accepted(),
+                    ->accepted()
+                    ->live(),
             ]);
     }
 }

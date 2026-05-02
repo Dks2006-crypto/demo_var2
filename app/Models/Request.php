@@ -15,7 +15,7 @@ class Request extends Model
         'address',
         'phone',
         'desired_date',
-        'decired_time',
+        'desired_time',
         'license_series',
         'license_number',
         'license_date',

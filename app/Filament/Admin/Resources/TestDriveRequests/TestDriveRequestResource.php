@@ -2,10 +2,9 @@
 
 namespace App\Filament\Admin\Resources\TestDriveRequests;
 
-use App\Filament\Admin\Resources\TestDriveRequests\Schemas\TestDriveRequestForm;
-use App\Filament\Admin\Resources\TestDriveRequests\Pages\CreateTestDriveRequest;
 use App\Filament\Admin\Resources\TestDriveRequests\Pages\EditTestDriveRequest;
 use App\Filament\Admin\Resources\TestDriveRequests\Pages\ListTestDriveRequests;
+use App\Filament\Admin\Resources\TestDriveRequests\Schemas\TestDriveRequestForm;
 use App\Filament\Admin\Resources\TestDriveRequests\Tables\TestDriveRequestsTable;
 use App\Models\Request;
 use BackedEnum;
@@ -21,6 +20,12 @@ class TestDriveRequestResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static ?string $recordTitleAttribute = 'Request';
+
+    protected static ?string $modelLabel = 'Заявка на тест-драйв';
+
+    protected static ?string $pluralModelLabel = 'Заявки на тест-драйв';
+
+    protected static ?string $navigationLabel = 'Заявки';
 
     public static function form(Schema $schema): Schema
     {
@@ -43,6 +48,7 @@ class TestDriveRequestResource extends Resource
     {
         return [
             'index' => ListTestDriveRequests::route('/'),
+            'edit' => EditTestDriveRequest::route('/{record}/edit'),
         ];
     }
 }
